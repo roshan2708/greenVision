@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result | Green Vision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="bg-animation"></div>
+
+    <nav>
+        <div class="logo">🌱 Green Vision</div>
+        <a href="/" style="color: var(--text-main); text-decoration: none; font-weight: 600;">← Back to Home</a>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        <div class="card">
+            <div class="result-header">
+                {% if type == 'plant' %}
+                <h1>Plant Diagnosis Result</h1>
+                <img src="{{ url_for('static', filename=img_path) }}" alt="Uploaded Leaf" class="image-preview">
+
+                <h2 style="margin-top: 1.5rem;">Detected: <span style="color: var(--primary-mint);">{{ disease }}</span>
+                </h2>
+                <p>Confidence: <strong>{{ confidence }}%</strong></p>
+
+                <div
+                    style="margin-top: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.05); border-radius: 8px; text-align: left;">
+                    <h3>Suggested Remedy:</h3>
+                    <p style="margin-top: 0.5rem; line-height: 1.6;">{{ remedy }}</p>
+                </div>
+
+                {% elif type == 'aqi' %}
+                <h1>AQI Prediction Result</h1>
+
+                <div style="font-size: 4rem; font-weight: 800; margin: 2rem 0; color: {{ color }};">
+                    {{ aqi }}
+                </div>
+
+                <div class="badge" style="background-color: {{ color }};">
+                    {{ category }}
+                </div>
+
+                <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                    <div style="background: rgba(0,0,0,0.05); padding: 1rem; border-radius: 8px;">
+                        <div style="font-size: 0.9rem; color: var(--text-muted);">Temperature</div>
+                        <div style="font-size: 1.2rem; font-weight: bold;">{{ temp }} °C</div>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.05); padding: 1rem; border-radius: 8px;">
+                        <div style="font-size: 0.9rem; color: var(--text-muted);">Humidity</div>
+                        <div style="font-size: 1.2rem; font-weight: bold;">{{ humidity }}%</div>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.05); padding: 1rem; border-radius: 8px;">
+                        <div style="font-size: 0.9rem; color: var(--text-muted);">CO2 Level</div>
+                        <div style="font-size: 1.2rem; font-weight: bold;">{{ co2 }} ppm</div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <a href="/" class="btn"
+                style="text-align: center; text-decoration: none; display: block; margin-top: 2rem;">Run Another
+                Test</a>
+        </div>
+    </div>
+</body>
+
+</html>

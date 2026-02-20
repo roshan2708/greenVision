@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Vision | AI Environmental Monitor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <!-- Loader -->
+    <div class="loader-overlay" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <nav>
+        <div class="logo">
+            🌱 Green Vision
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </nav>
+
+    <div class="container">
+        <header class="hero">
+            <h1>AI for a Greener Tomorrow</h1>
+            <p>Empowering agriculture and environmental monitoring with state-of-the-art AI. Predict plant diseases accurately and monitor air quality in real-time.</p>
+            {% if error %}
+            <div style="margin-top: 20px; color: #e74c3c; font-weight: bold; padding: 10px; background: rgba(231,76,60,0.1); border-radius: 8px;">
+                Error: {{ error }}
+            </div>
+            {% endif %}
+        </header>
+
+        <div class="grid">
+            <!-- Plant Disease Detection Card -->
+            <div class="card">
+                <h2 class="card-title">🌿 Plant Diagnosis</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Upload a leaf image to detect diseases instantly using transfer learning.</p>
+                
+                <form id="plantForm" action="/predict_plant" method="POST" enctype="multipart/form-data">
+                    <div class="upload-box" id="uploadBox">
+                        <span>Drag & Drop leaf image here or click to browse</span>
+                        <input type="file" name="file" id="fileInput" accept="image/*">
+                        <div id="fileName" style="margin-top: 10px; font-weight: bold; color: var(--primary-mint);"></div>
+                    </div>
+                    <button type="submit" class="btn">Analyze Plant</button>
+                </form>
+            </div>
+
+            <!-- AQI Prediction Card -->
+            <div class="card">
+                <h2 class="card-title">💨 AQI Prediction</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Dynamically predict air quality based on environmental parameters.</p>
+                
+                <form id="aqiForm" action="/predict_aqi" method="POST">
+                    <div class="form-group">
+                        <label>Temperature (°C)</label>
+                        <input type="number" step="0.1" name="temperature" class="form-control" placeholder="e.g. 25.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Humidity (%)</label>
+                        <input type="number" step="0.1" name="humidity" class="form-control" placeholder="e.g. 50" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CO2 Level (ppm)</label>
+                        <input type="number" step="1" name="co2" class="form-control" placeholder="e.g. 400" required>
+                    </div>
+                    <button type="submit" class="btn">Calculate AQI</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard / Historical Data -->
+        <div class="card chart-container">
+            <h2 class="card-title">📊 Weekly AQI Overview</h2>
+            <div style="position: relative; height: 90%; width: 100%;">
+                <canvas id="aqiChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Built with ❤️ for a sustainable future. Green Vision © 2026.</p>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
